@@ -1047,99 +1047,98 @@ html, body {
   font-weight: 600;
   color: #666;
 }
+.primer-col-names {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 2px;
+}
+.primer-col-ja {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #555;
+}
 .primer-col-en {
-  display: block;
-  font-size: 0.48em;
-  font-weight: 500;
-  color: #888;
-  margin-top: 1px;
+  font-size: 0.68em;
+  font-weight: 400;
+  color: #999;
 }
 .primer-col-desc {
   font-size: 0.78em;
   color: #555;
   line-height: 1.5;
 }
-.primer-col-formula {
-  font-size: 0.75em;
-  font-weight: 700;
-  color: #12172b;
-  background: rgba(255,255,255,0.7);
-  border-radius: 6px;
-  padding: 5px 8px;
-  margin-top: 4px;
-}
-.primer-col-diagram {
-  margin-top: 8px;
-  font-size: 0.72em;
-}
 
 /* PL 報告式ミニ図 */
 .pcd-pl {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.78em;
+  border: 1px solid rgba(21,101,192,0.2);
 }
-.pcd-pl-row {
-  color: #444;
-  padding: 1px 0;
+.pcd-row {
+  padding: 5px 10px;
+  color: #333;
+  background: rgba(255,255,255,0.55);
 }
-.pcd-indent {
-  padding-left: 10px;
+.pcd-sub {
+  padding-left: 20px;
   color: #888;
   font-size: 0.92em;
+  background: rgba(255,255,255,0.3);
 }
-.pcd-pl-result {
+.pcd-result {
   font-weight: 700;
-  color: #12172b;
-  border-top: 1.5px solid rgba(21,101,192,0.35);
-  padding: 2px 0;
-  margin-bottom: 2px;
+  color: #1565C0;
+  background: rgba(21,101,192,0.12);
+  border-top: 2px solid rgba(21,101,192,0.3);
+  padding: 5px 10px;
 }
 
 /* BS 勘定式ミニ図 */
 .pcd-bs {
   display: flex;
-  border: 1.5px solid rgba(230,81,0,0.3);
-  border-radius: 6px;
+  margin-top: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  min-height: 56px;
+  border: 1px solid rgba(230,81,0,0.25);
+  height: 80px;
+  font-size: 0.78em;
+  font-weight: 700;
 }
-.pcd-bs-left {
+.pcd-asset {
   flex: 1;
-  background: rgba(21,101,192,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  background: rgba(21,101,192,0.12);
   color: #1565C0;
-  border-right: 1.5px solid rgba(230,81,0,0.3);
-  padding: 6px 4px;
+  border-right: 1px solid rgba(230,81,0,0.25);
 }
 .pcd-bs-right {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
-.pcd-bs-top {
+.pcd-liab {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(230,81,0,0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
   color: #e65100;
-  border-bottom: 1.5px solid rgba(230,81,0,0.3);
-  padding: 4px;
+  border-bottom: 1px solid rgba(230,81,0,0.25);
 }
-.pcd-bs-bot {
+.pcd-equity {
   flex: 1;
-  background: rgba(21,101,192,0.07);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  background: rgba(21,101,192,0.07);
   color: #1565C0;
-  padding: 4px;
 }
 .primer-note {
   font-size: 0.82em;
