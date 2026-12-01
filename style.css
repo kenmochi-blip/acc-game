@@ -1047,21 +1047,30 @@ html, body {
   font-weight: 600;
   color: #666;
 }
-.primer-col-names {
+.primer-col-header {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin-top: 2px;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
 }
-.primer-col-ja {
-  font-size: 0.78em;
-  font-weight: 600;
-  color: #555;
+.primer-col-abbr {
+  font-size: 1.3em;
+  font-weight: 800;
+  color: #12172b;
+  line-height: 1.1;
 }
 .primer-col-en {
-  font-size: 0.68em;
+  font-size: 0.72em;
   font-weight: 400;
   color: #999;
+  line-height: 1.3;
+}
+.primer-col-ja {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #12172b;
+  line-height: 1.2;
+  margin-top: 1px;
 }
 .primer-col-desc {
   font-size: 0.78em;
