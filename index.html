@@ -21,6 +21,7 @@
   <header id="app-header">
     <div id="step-indicator">STEP <span id="step-current">-</span> / <span id="step-total">-</span></div>
     <h1 id="app-title">カフェ経営会計シミュレーション</h1>
+    <button id="btn-primer-help" class="btn-primer-help hidden" title="BSとPLとは？">？</button>
     <div id="progress-container"><div id="progress-bar"></div></div>
   </header>
 
@@ -183,10 +184,112 @@
       <span class="tutorial-pdf-icon">🖨️</span>
       <span>よろしければ<a href="worksheet.pdf" target="_blank" class="tutorial-pdf-link">こちら（PDF）</a>をプリントアウトして手書きしながら進めるとより効果的です</span>
     </div>
+    <button id="btn-open-primer" class="btn-open-primer">📖 BSとPLって何？という方はこちら</button>
   </div>
 </div>
 
-<!-- ========== SUMMARY OVERLAY ========== -->
+<!-- ========== PRIMER OVERLAY (BS/PL入門) ========== -->
+<div id="primer-overlay" class="hidden">
+  <div class="overlay-card primer-card">
+
+    <!-- STEP 1 -->
+    <div class="primer-step" data-step="1">
+      <div class="primer-step-label">1 / 4</div>
+      <div class="primer-hook">
+        <div class="primer-hook-box primer-blue">
+          <div class="primer-hook-num">A</div>
+          <div>年収<strong>1億円</strong>の人</div>
+        </div>
+        <div class="primer-hook-vs">vs</div>
+        <div class="primer-hook-box primer-orange">
+          <div class="primer-hook-num">B</div>
+          <div>貯金<strong>10億円</strong>の人</div>
+        </div>
+      </div>
+      <p class="primer-question">どちらが経済的に豊かでしょう？</p>
+      <div class="primer-answer-box">
+        実は、<strong>どちらか一方だけでは判断できません。</strong><br>
+        年収が高くても支出が多ければ手元に残らない。<br>
+        貯金が多くても借金も多ければ実質の財産は少ない。<br>
+        <span class="primer-point">→ 「稼ぐ力」と「蓄えた財産」の<strong>両方</strong>を見る必要があります。</span>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="primer-step hidden" data-step="2">
+      <div class="primer-step-label">2 / 4</div>
+      <h3 class="primer-step-title">会社も同じ——2つの視点で見る</h3>
+      <div class="primer-two-cols">
+        <div class="primer-col primer-col-blue">
+          <div class="primer-col-tag">フロー（流れ）</div>
+          <div class="primer-col-main">PL<br><span class="primer-col-sub">損益計算書</span></div>
+          <div class="primer-col-desc">一定期間に<br>どれだけ<strong>儲かったか</strong></div>
+          <div class="primer-col-formula">収益 − 費用 ＝ 利益</div>
+        </div>
+        <div class="primer-col primer-col-orange">
+          <div class="primer-col-tag">ストック（蓄え）</div>
+          <div class="primer-col-main">BS<br><span class="primer-col-sub">貸借対照表</span></div>
+          <div class="primer-col-desc">ある時点で<br>財産が<strong>いくらあるか</strong></div>
+          <div class="primer-col-formula">資産 − 負債 ＝ 純資産</div>
+        </div>
+      </div>
+      <p class="primer-note">片方だけでは、会社の本当の実力は分かりません。</p>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="primer-step hidden" data-step="3">
+      <div class="primer-step-label">3 / 4</div>
+      <h3 class="primer-step-title">それぞれの中身</h3>
+      <div class="primer-detail-block primer-detail-blue">
+        <div class="primer-detail-label">PL（損益計算書）</div>
+        <div class="primer-detail-row">
+          <span class="primer-detail-item blue">収益</span>
+          <span class="primer-detail-op">−</span>
+          <span class="primer-detail-item orange">費用</span>
+          <span class="primer-detail-op">=</span>
+          <span class="primer-detail-item dark">利益</span>
+        </div>
+        <p class="primer-detail-note">売上などの「入り」から、給与・家賃などの「出」を引いた残りが利益です。</p>
+      </div>
+      <div class="primer-detail-block primer-detail-orange">
+        <div class="primer-detail-label">BS（貸借対照表）</div>
+        <div class="primer-detail-row">
+          <span class="primer-detail-item blue">資産</span>
+          <span class="primer-detail-op">−</span>
+          <span class="primer-detail-item orange">負債</span>
+          <span class="primer-detail-op">=</span>
+          <span class="primer-detail-item dark">純資産</span>
+        </div>
+        <p class="primer-detail-note">会社が持つ財産（現金・設備など）から、借入などの負債を引いたものが純資産＝本当の体力です。</p>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="primer-step hidden" data-step="4">
+      <div class="primer-step-label">4 / 4</div>
+      <div class="primer-ready-icon">☕</div>
+      <h3 class="primer-step-title">では、体験してみましょう</h3>
+      <p class="primer-ready-text">
+        このシミュレーションでは、カフェの開業から決算まで<strong>15の取引</strong>を通じて、BSとPLが実際にどう動くかをリアルタイムで確認できます。<br><br>
+        百聞は一見にしかず——まず動かしてみましょう！
+      </p>
+      <button id="btn-primer-done" class="btn btn-execute">遊び方を確認する →</button>
+    </div>
+
+    <!-- ナビゲーション -->
+    <div class="primer-nav">
+      <button id="btn-primer-prev" class="btn-primer-nav" disabled>← 戻る</button>
+      <div class="primer-dots">
+        <span class="primer-dot active" data-dot="1"></span>
+        <span class="primer-dot" data-dot="2"></span>
+        <span class="primer-dot" data-dot="3"></span>
+        <span class="primer-dot" data-dot="4"></span>
+      </div>
+      <button id="btn-primer-next" class="btn-primer-nav">次へ →</button>
+    </div>
+
+  </div>
+</div>
 <div id="summary-overlay" class="hidden">
   <div class="overlay-card">
     <div class="overlay-icon">🎉</div>
