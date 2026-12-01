@@ -1047,6 +1047,13 @@ html, body {
   font-weight: 600;
   color: #666;
 }
+.primer-col-en {
+  display: block;
+  font-size: 0.48em;
+  font-weight: 500;
+  color: #888;
+  margin-top: 1px;
+}
 .primer-col-desc {
   font-size: 0.78em;
   color: #555;
