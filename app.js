@@ -75,6 +75,12 @@ document.addEventListener('DOMContentLoaded', () => {
   D.stmtPl              = document.getElementById('stmt-pl');
   D.tutorialOverlay     = document.getElementById('tutorial-overlay');
   D.btnTutorialStart    = document.getElementById('btn-tutorial-start');
+  D.primerOverlay       = document.getElementById('primer-overlay');
+  D.btnOpenPrimer       = document.getElementById('btn-open-primer');
+  D.btnPrimerHelp       = document.getElementById('btn-primer-help');
+  D.btnPrimerPrev       = document.getElementById('btn-primer-prev');
+  D.btnPrimerNext       = document.getElementById('btn-primer-next');
+  D.btnPrimerDone       = document.getElementById('btn-primer-done');
 
   D.stepTotal.textContent = STEPS.length;
 
@@ -91,6 +97,12 @@ document.addEventListener('DOMContentLoaded', () => {
   D.btnReset.addEventListener('click', resetApp);
   D.btnReplay.addEventListener('click', replayHighlight);
   D.btnExplain.addEventListener('click', toggleExplanation);
+
+  D.btnOpenPrimer.addEventListener('click', () => openPrimer('tutorial'));
+  D.btnPrimerHelp.addEventListener('click', () => openPrimer('game'));
+  D.btnPrimerPrev.addEventListener('click', primerPrev);
+  D.btnPrimerNext.addEventListener('click', primerNext);
+  D.btnPrimerDone.addEventListener('click', primerDone);
 });
 
 // ================================================================
@@ -345,6 +357,56 @@ function runForwardAnimation(prevBal, newBal, newTotals, changedAccounts, onComp
 }
 
 // ================================================================
+// ================================================================
+// Primer overlay (BS/PL入門スライド)
+// ================================================================
+let primerCurrentStep = 1;
+const PRIMER_TOTAL = 4;
+let primerReturnTo = 'tutorial'; // 'tutorial' | 'game'
+
+function openPrimer(returnTo) {
+  primerReturnTo = returnTo || 'tutorial';
+  primerCurrentStep = 1;
+  renderPrimerStep();
+  D.primerOverlay.classList.remove('hidden');
+}
+
+function primerDone() {
+  D.primerOverlay.classList.add('hidden');
+  if (primerReturnTo === 'game') return; // just close; game stays visible
+  D.tutorialOverlay.classList.remove('hidden');
+}
+
+function primerPrev() {
+  if (primerCurrentStep > 1) {
+    primerCurrentStep--;
+    renderPrimerStep();
+  }
+}
+
+function primerNext() {
+  if (primerCurrentStep < PRIMER_TOTAL) {
+    primerCurrentStep++;
+    renderPrimerStep();
+  }
+}
+
+function renderPrimerStep() {
+  const steps = D.primerOverlay.querySelectorAll('.primer-step');
+  steps.forEach(el => {
+    el.classList.toggle('hidden', +el.dataset.step !== primerCurrentStep);
+  });
+
+  const dots = D.primerOverlay.querySelectorAll('.primer-dot');
+  dots.forEach(el => {
+    el.classList.toggle('active', +el.dataset.dot === primerCurrentStep);
+  });
+
+  D.btnPrimerPrev.disabled = primerCurrentStep === 1;
+  D.btnPrimerNext.classList.toggle('hidden', primerCurrentStep === PRIMER_TOTAL);
+}
+
+// ================================================================
 // App lifecycle
 // ================================================================
 function startApp() {
@@ -354,6 +416,7 @@ function startApp() {
 
 function startGame() {
   D.tutorialOverlay.classList.add('hidden');
+  D.btnPrimerHelp.classList.remove('hidden');
   loadStep(1);
 }
 
