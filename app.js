@@ -412,10 +412,24 @@ function renderPrimerStep() {
 // App lifecycle
 // ================================================================
 function goToTop() {
-  D.introOverlay.classList.remove('hidden');
+  state.balances        = makeInitialBalances();
+  state.currentStep     = 0;
+  state.stepExecuted    = false;
+  state.changedAccounts = [];
+  state.prevBalances    = null;
+  state.snapshots       = {};
+  state.stepSnapshots   = {};
+
+  D.progressBar.style.width = '0%';
+  D.stepCurrent.textContent = '-';
+  D.btnReplay.classList.add('hidden');
+  D.btnPrimerHelp.classList.add('hidden');
   D.tutorialOverlay.classList.add('hidden');
   D.primerOverlay.classList.add('hidden');
   D.summaryOverlay.classList.add('hidden');
+  D.introOverlay.classList.remove('hidden');
+
+  renderCharts();
 }
 
 function startApp() {
