@@ -50,7 +50,10 @@ html, body {
   font-size: 0.9em;
   font-weight: 600;
   flex: 1;
+  cursor: pointer;
+  user-select: none;
 }
+#app-title:hover { opacity: 0.75; }
 
 .btn-primer-help {
   flex-shrink: 0;

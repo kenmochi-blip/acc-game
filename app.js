@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   D.btnExecute          = document.getElementById('btn-execute');
   D.btnNext             = document.getElementById('btn-next');
   D.btnPrev             = document.getElementById('btn-prev');
+  D.appTitle            = document.getElementById('app-title');
   D.btnStart            = document.getElementById('btn-start');
   D.btnReset            = document.getElementById('btn-reset');
   D.btnReplay           = document.getElementById('btn-replay');
@@ -89,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initResizeHandles();
 
+  D.appTitle.addEventListener('click', goToTop);
   D.btnStart.addEventListener('click', startApp);
   D.btnTutorialStart.addEventListener('click', startGame);
   D.btnExecute.addEventListener('click', executeCurrentStep);
@@ -409,6 +411,13 @@ function renderPrimerStep() {
 // ================================================================
 // App lifecycle
 // ================================================================
+function goToTop() {
+  D.introOverlay.classList.remove('hidden');
+  D.tutorialOverlay.classList.add('hidden');
+  D.primerOverlay.classList.add('hidden');
+  D.summaryOverlay.classList.add('hidden');
+}
+
 function startApp() {
   D.introOverlay.classList.add('hidden');
   D.tutorialOverlay.classList.remove('hidden');
